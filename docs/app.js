@@ -43,18 +43,45 @@ let category = "all",
   visible = [],
   timeout;
 const isArchive = (g) => !!g[4] && g[5] !== "Independent alternative";
+// Credit the game itself, even when a separate site hosts the archive.
+const publishers = {
+  "nytimes.com": "NYT Games",
+  "linkedin.com": "LinkedIn",
+  "theguardian.com": "The Guardian",
+  "wordiply.com": "The Guardian",
+  "merriam-webster.com": "Merriam-Webster",
+  "vulture.com": "Vulture",
+  "fubargames.se": "Fubar Games",
+  "squirdle.fireblend.com": "Fireblend",
+  "games.oec.world": "OEC",
+  "frontofficesports.com": "Front Office Sports",
+  "immaculategrid.com": "Sports Reference",
+  "playfootball.games": "Play Football Games",
+  "geographys.com": "Geographys",
+  "dailyround.org": "DailyRound",
+  "poeltl.dunk.town": "Dunk Town",
+  "zaratustra.itch.io": "Zaratustra on itch.io",
+};
+const sources = games.map(([, , url]) => {
+  const host = new URL("https://" + url).hostname.replace(/^www\./, "");
+  if (url.startsWith("www.nytimes.com/athletic/")) return "The Athletic";
+  if (host.endsWith(".teuteuf.fr")) return "Teuteuf Games";
+  if (host.endsWith(".nerdlegame.com")) return "Nerdle";
+  return publishers[host] ?? host;
+});
 const norm = (s) =>
   s
     .toLowerCase()
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "")
     .replace(/[^a-z0-9]+/g, " ");
-const searchText = games.map((g) =>
+const searchText = games.map((g, i) =>
   norm(
     [
       g[0],
       g[3],
       g[6],
+      sources[i],
       cats[g[1]][0],
       g[2].split("/")[0],
       isArchive(g) ? "free archive" : "",
@@ -154,9 +181,11 @@ function card(i) {
     color +
     '"><svg viewBox="0 0 160 120" aria-hidden="true">' +
     svg +
-    '</svg></div><div class="info"><h2>' +
+    '</svg></div><div class="info"><div class="identity"><span class="source">' +
+    sources[i] +
+    "</span><h2>" +
     link(i, false) +
-    "</h2><p>" +
+    "</h2></div><p>" +
     desc +
     '</p><div class="extra">' +
     extra +
@@ -170,7 +199,10 @@ function updateFavCount() {
   fav.querySelector("b").textContent = saved.size;
 }
 function render() {
-  const terms = norm(search.value).trim().split(/\s+/);
+  const terms = norm(search.value)
+    .replace(/\blinked\s+in\b/g, "linkedin")
+    .trim()
+    .split(/\s+/);
   visible = games
     .map((g, i) => i)
     .filter((i) => {

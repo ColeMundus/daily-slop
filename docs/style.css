@@ -415,10 +415,22 @@ select {
   fill: #ff747d;
 }
 .info {
-  padding: 17px 18px 18px;
+  padding: 13px 18px 16px;
   display: flex;
   flex-direction: column;
   flex: 1;
+}
+.identity {
+  min-width: 0;
+}
+.source {
+  display: block;
+  margin-bottom: 3px;
+  font-size: 12px;
+  font-weight: 630;
+  line-height: 1.25;
+  color: var(--dim);
+  overflow-wrap: anywhere;
 }
 .info h2 {
   margin: 0;
@@ -444,7 +456,7 @@ select {
   line-height: 1.38;
   color: #585a55;
   letter-spacing: -0.18px;
-  margin: 6px 0 16px;
+  margin: 6px 0 13px;
   font-weight: 460;
 }
 .extra {
@@ -814,6 +826,9 @@ h1 {
   }
 }
 @media (max-width: 530px) {
+  .source {
+    font-size: 11px;
+  }
   .mast {
     height: 70px;
     gap: 8px;
