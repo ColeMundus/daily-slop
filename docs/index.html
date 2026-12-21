@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#faf9f4" />
+    <title>Daily Slop — Daily games &amp; free puzzle archives</title>
+    <meta
+      name="description"
+      content="Find your next daily word game, logic puzzle or trivia challenge. Browse by category, save favorites and replay past puzzles in free archives."
+    />
+    <link rel="icon" href="assets/sun.svg" />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="games.js"></script>
+    <script defer src="assets/art.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap mast">
+        <a class="brand" href="./" aria-label="Daily Slop home"
+          ><img src="assets/sun.svg" width="55" height="55" alt="" />Daily
+          Slop</a
+        >
+        <div class="date"><i data-icon="calendar-days"></i><time></time></div>
+        <button id="favorites" aria-label="Favorites" aria-pressed="false">
+          <i data-icon="heart"></i><span>Favorites</span><b hidden></b>
+        </button>
+        <button id="surprise" aria-label="Surprise me">
+          <i data-icon="dices"></i><span>Surprise me</span>
+        </button>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="tools">
+        <h1><span>All games</span><small aria-live="polite"></small></h1>
+        <div class="search">
+          <i data-icon="search"></i
+          ><input
+            id="query"
+            type="search"
+            autocomplete="off"
+            placeholder="Search games..."
+            aria-label="Search games"
+          /><kbd>/</kbd
+          ><button aria-label="Clear search" id="clear" hidden>
+            <i data-icon="x"></i>
+          </button>
+        </div>
+        <div class="sort">
+          <span id="sorting">Featured</span><i data-icon="chevron-down"></i>
+          <select aria-label="Sort games" id="sort">
+            <option value="featured">Featured</option>
+            <option value="az">Name A–Z</option>
+            <option value="za">Name Z–A</option>
+            <option value="recent">Recent plays</option>
+          </select>
+        </div>
+        <div class="switch" role="group" aria-label="Layout">
+          <button
+            id="grid"
+            title="Grid view"
+            aria-label="Grid view"
+            aria-pressed="true"
+          >
+            <i data-icon="layout-grid"></i>
+          </button>
+          <button
+            id="list"
+            title="List view"
+            aria-label="List view"
+            aria-pressed="false"
+          >
+            <i data-icon="list"></i>
+          </button>
+        </div>
+      </div>
+      <div class="filters">
+        <div id="categories" role="group" aria-label="Categories"></div>
+        <button id="archive" role="switch" aria-checked="false">
+          <span class="knob"></span>Free archives
+        </button>
+      </div>
+      <div id="games"></div>
+      <section id="empty" hidden>
+        <img src="assets/sun.svg" width="66" alt="" />
+        <h2></h2>
+        <p></p>
+        <button>Show all games</button>
+      </section>
+      <footer>
+        <span
+          >Games open in a new tab. Some require a subscription. Free archives
+          may be unofficial or incomplete.</span
+        ><button id="top">Back to top <i data-icon="arrow-up"></i></button>
+      </footer>
+    </main>
+    <div id="toast" role="status"></div>
+  </body>
+</html>
